@@ -15,9 +15,9 @@ const Experience = () => {
         viewport={{ once: true }}
         className="container"
       >
-        <motion.h2 variants={variants.fadeInUp}>My Resume</motion.h2>
+        <motion.h2 variants={variants.fadeInUp} className="text-center mb-12">My Resume</motion.h2>
         {/* Wrapper */}
-        <div className="grid gap-10 lg:gap-20 lg:grid-cols-2">
+        <div className="grid gap-10 lg:gap-20 lg:grid-cols-1">
           {ResumeItems.map((item) => (
             <motion.div
               variants={variants.fadeInUp}
@@ -25,22 +25,26 @@ const Experience = () => {
               className="divide-y divide-neutral-800"
             >
               {/* title */}
-              <h3 className="text-2xl font-semibold mt-8 pb-3">{item.title}</h3>
+              <h3 className="text-2xl font-semibold mt-8 pb-3 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">{item.title}</h3>
               {/* list */}
-              <div className="mt-10 space-y-8">
+              <div className="mt-10 space-y-6">
                 {item.list.map((listItem, index) => (
                   <div
                     key={index}
-                    className="flex justify-between items-center flex-wrap gap-6"
+                    className="bg-neutral-800/30 p-6 rounded-lg border border-neutral-700 hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
                   >
-                    <div>
-                      <h4 className="text-xl">{listItem.role}</h4>
-                      <p>{listItem.label}</p>
+                    <div className="flex justify-between items-start flex-wrap gap-6">
+                      <div className="flex-1">
+                        <h4 className="text-xl font-semibold text-white mb-2">{listItem.role}</h4>
+                        <p className="text-indigo-400 font-medium mb-2">{listItem.label}</p>
+                        {listItem.description && (
+                          <p className="text-gray-400 text-sm leading-relaxed">{listItem.description}</p>
+                        )}
+                      </div>
+                      <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg">
+                        {listItem.time}
+                      </div>
                     </div>
-
-                    <p className="border border-neutral-700 p-2.5 text-white">
-                      {listItem.time}
-                    </p>
                   </div>
                 ))}
               </div>

@@ -22,8 +22,8 @@ const Hero = () => {
           <BackgroundGradient className="w-70 h-70 lg:w-80 lg:h-80 rounded-full  bg-zinc-900">
             <figure className="rounded-full overflow-hidden">
               <img
-                src="/images/hero-img.png"
-                alt="Alex chen"
+                src="/images/hero-img.jpg"
+                alt="Aditya Upadhyay"
                 width={452}
                 height={452}
               />
@@ -34,23 +34,23 @@ const Hero = () => {
         <div className="text-center mt-8">
           <motion.h1
             variants={variants.fadeInUp}
-            className="text-3xl lg:text-5xl mb-1.5 font-bold"
+            className="text-3xl lg:text-5xl mb-1.5 font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent"
           >
-            Hi,I'm Alex Chen.
+            Hi, I'm Aditya Upadhyay
           </motion.h1>
-          <motion.h2 variants={variants.fadeInUp}>
-            Senior Frontend Developer
+          <motion.h2 
+            variants={variants.fadeInUp}
+            className="text-xl lg:text-2xl text-gray-300 font-medium"
+          >
+            Full Stack Developer
           </motion.h2>
           <motion.p
             variants={variants.fadeInUp}
-            className="max-w-[820px] mx-auto mt-4 mb-6"
+            className="max-w-[820px] mx-auto mt-4 mb-6 text-gray-400 leading-relaxed"
           >
-            I'm Alex Chen, a frontend developer who architects seamless digital
-            experiences through innovative code and intuitive design. With
-            expertise in cutting-edge technologies and a passion for performance
-            optimization, I transform complex business requirements into
-            scalable, user-centric applications that drive meaningful
-            engagement.
+            Full Stack Developer with hands-on experience in building scalable and responsive web applications using GoLang and MERN stack. 
+            Skilled in RESTful API design, containerization (Docker, Kubernetes), and cloud platforms (Azure, AWS, GCP). 
+            Passionate about contributing to high-impact products in fast-paced startup environments.
           </motion.p>
 
           {/* Wrapper */}
@@ -60,9 +60,10 @@ const Hero = () => {
           >
             {heroIcons.map((icon) => (
               <a
-                href="#"
+                href={icon.href}
                 target="_blank"
-                className="hover:text-indigo-400 transition-colors"
+                rel="noopener noreferrer"
+                className="hover:text-indigo-400 transition-colors transform hover:scale-110 duration-200"
                 key={icon.id}
               >
                 <icon.icon size={30} />
@@ -75,7 +76,7 @@ const Hero = () => {
             variants={variants.fadeInUp}
             className="mt-10 flex items-center gap-5 justify-center flex-wrap"
           >
-            <Button label="Download CV" classes="primary-btn" icon />
+            <Button label="Download Resume" classes="primary-btn" icon />
             <Button label="Let's Collaborate" classes="secondary-btn" />
           </motion.div>
         </div>

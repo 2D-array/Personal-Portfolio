@@ -3,11 +3,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-clr: #58e0bb;
+  --color-primary-clr: #6366f1;
   --color-secondary-clr: #121b21;
   --color-bgClr: #0e1419;
+  --color-accent: #8b5cf6;
 
-  /* Typographey */
+  /* Typography */
   --font-dmSans: "DM Sans", sans-serif;
 }
 
@@ -16,44 +17,195 @@ html {
 }
 
 body {
-  @apply bg-bgClr text-white font-dmSans;
+  @apply bg-bgClr text-white font-dmSans overflow-x-hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-t from-indigo-600 to-purple-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gradient-to-t from-indigo-500 to-purple-500;
 }
 
 @layer utilities {
   .container {
-    @apply px-4 mx-auto  md:px-8 lg:px-12 2xl:max-w-screen-xl;
+    @apply px-4 mx-auto md:px-8 lg:px-12 2xl:max-w-screen-xl;
   }
+  
   p {
     @apply text-sm sm:text-base md:text-lg text-neutral-400;
   }
+  
   .section {
-    @apply py-28 lg:py-36;
+    @apply py-28 lg:py-36 relative;
   }
+  
+  /* Add subtle background patterns */
+  .section:nth-child(even) {
+    background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+  }
+  
+  .section:nth-child(odd) {
+    background: radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+  }
+  
   h2 {
-    @apply text-2xl  lg:text-4xl font-semibold;
+    @apply text-2xl lg:text-4xl font-bold;
   }
+  
   .input {
-    @apply h-12 w-full border border-neutral-800 indent-4 py-2;
+    @apply h-12 w-full border border-neutral-800 indent-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200;
   }
+  
   button {
     @apply cursor-pointer;
+  }
+
+  /* Gradient text utilities */
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Hover glow effect */
+  .hover-glow:hover {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
   }
 }
 
 @layer components {
   .primary-btn {
-    @apply bg-white px-8 py-3 text-black font-semibold tracking-wider border border-white hover:bg-transparent transition-colors hover:text-white active:bg-white/10;
+    @apply bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 
+           px-8 py-3 text-white font-semibold tracking-wider border-none rounded-lg
+           transition-all duration-200 shadow-lg hover:shadow-indigo-500/25 
+           hover:scale-105 active:scale-95;
   }
+  
   .secondary-btn {
-    @apply px-8 py-3 text-white font-semibold tracking-wider border border-white transition-colors hover:text-black hover:bg-white active:bg-white/70;
+    @apply px-8 py-3 text-white font-semibold tracking-wider 
+           border-2 border-indigo-500 hover:border-purple-500
+           bg-transparent hover:bg-gradient-to-r hover:from-indigo-500/10 hover:to-purple-500/10
+           rounded-lg transition-all duration-200 
+           hover:scale-105 active:scale-95 hover:shadow-lg hover:shadow-indigo-500/25;
+  }
+
+  /* Enhanced card component */
+  .card {
+    @apply bg-neutral-800/30 border border-neutral-700 rounded-lg p-6
+           hover:border-indigo-500/50 transition-all duration-300
+           hover:shadow-lg hover:shadow-indigo-500/10 hover:-translate-y-1;
+  }
+
+  /* Animated background */
+  .animated-bg {
+    background: linear-gradient(
+      45deg,
+      rgba(99, 102, 241, 0.1) 0%,
+      rgba(139, 92, 246, 0.1) 25%,
+      rgba(59, 130, 246, 0.1) 50%,
+      rgba(139, 92, 246, 0.1) 75%,
+      rgba(99, 102, 241, 0.1) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Skill badge animation */
+  .skill-badge {
+    @apply inline-block px-3 py-1 bg-gradient-to-r from-indigo-500/20 to-purple-500/20
+           border border-indigo-500/30 rounded-full text-sm text-indigo-300
+           transition-all duration-200 hover:scale-105 hover:border-indigo-400;
   }
 }
 
 /* Header */
 .header {
-  @apply w-full fixed top-0 left-0 py-5 z-30 transition-colors;
+  @apply w-full fixed top-0 left-0 py-5 z-30 transition-all duration-300;
+  backdrop-filter: blur(10px);
 }
 
 .header.active {
-  @apply bg-secondary-clr shadow-xs shadow-white/15;
+  @apply bg-secondary-clr/80 shadow-lg;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Loading animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.8);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Custom selection color */
+::selection {
+  @apply bg-indigo-500/30 text-white;
+}
+
+::-moz-selection {
+  @apply bg-indigo-500/30 text-white;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  @apply outline-2 outline-indigo-500 outline-offset-2;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .container {
+    @apply px-4;
+  }
+  
+  h2 {
+    @apply text-xl lg:text-3xl;
+  }
+  
+  .section {
+    @apply py-16;
+  }
 }

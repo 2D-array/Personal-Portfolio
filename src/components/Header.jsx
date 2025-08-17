@@ -29,7 +29,7 @@ const Header = () => {
       <div className="container flex items-center justify-between">
         {/* logo */}
         <a href="#" className="text-3xl font-semibold">
-          Alex
+          Aditya Upadhyay
         </a>
         {/* Mobile Menu */}
         <nav

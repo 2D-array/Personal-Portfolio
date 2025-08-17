@@ -1,7 +1,8 @@
 import {
   RiArrowRightLongLine,
   RiArrowRightUpLine,
-  RiArrowRightUpLongLine,
+  RiGithubFill,
+  RiExternalLinkLine,
 } from "@remixicon/react";
 import { useState, useRef, useId, useEffect } from "react";
 
@@ -52,13 +53,13 @@ const Slide = ({ slide, index, current, handleSlideClick }) => {
     event.currentTarget.style.opacity = "1";
   };
 
-  const { src, button, title, text } = slide;
+  const { src, title, text, technologies, github, demo } = slide;
 
   return (
     <div className="[perspective:1200px] [transform-style:preserve-3d]">
       <li
         ref={slideRef}
-        className="flex flex-1 flex-col items-center justify-center relative text-center text-white opacity-100 transition-all duration-300 ease-in-out w-[70vmin] h-[70vmin] mx-[4vmin] z-10 "
+        className="flex flex-1 flex-col items-center justify-center relative text-center text-white opacity-100 transition-all duration-300 ease-in-out w-[70vmin] h-[70vmin] mx-[4vmin] z-10 cursor-pointer"
         onClick={() => handleSlideClick(index)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -72,7 +73,7 @@ const Slide = ({ slide, index, current, handleSlideClick }) => {
         }}
       >
         <div
-          className="absolute top-0 left-0 w-full h-full bg-[#1D1F2F] rounded-[1%] overflow-hidden transition-all duration-150 ease-out"
+          className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-900 rounded-xl overflow-hidden transition-all duration-150 ease-out border border-neutral-700"
           style={{
             transform:
               current === index
@@ -83,7 +84,7 @@ const Slide = ({ slide, index, current, handleSlideClick }) => {
           <img
             className="absolute inset-0 w-[120%] h-[120%] object-cover opacity-100 transition-opacity duration-600 ease-in-out"
             style={{
-              opacity: current === index ? 1 : 0.5,
+              opacity: current === index ? 0.8 : 0.3,
             }}
             alt={title}
             src={src}
@@ -92,25 +93,64 @@ const Slide = ({ slide, index, current, handleSlideClick }) => {
             decoding="sync"
           />
           {current === index && (
-            <div className="absolute inset-0 bg-black/30 transition-all duration-1000" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all duration-1000" />
           )}
         </div>
 
         <article
-          className={`relative p-[4vmin] transition-opacity duration-1000 ease-in-out ${
+          className={`relative p-[4vmin] transition-opacity duration-1000 ease-in-out z-10 ${
             current === index ? "opacity-100 visible" : "opacity-0 invisible"
           }`}
         >
-          <h2 className="text-lg md:text-2xl lg:text-4xl font-semibold  relative">
+          <h2 className="text-lg md:text-2xl lg:text-3xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
             {title}
           </h2>
-          <p className="bg-white/80 text-black p-3 rounded-lg">{text}</p>
-          <div className="flex justify-center">
-            <button className="mt-3  px-3 py-1.5 w-fit mx-auto sm:text-sm text-black bg-white h-10 border border-transparent text-xs flex justify-center items-center rounded-2xl hover:shadow-lg transition duration-200 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
-              <a href="" target="_blank">
-                <RiArrowRightUpLongLine />
+          
+          <div className="bg-black/60 backdrop-blur-sm p-4 rounded-lg border border-neutral-700 mb-4">
+            <p className="text-gray-200 text-sm md:text-base leading-relaxed mb-4">{text}</p>
+            
+            {/* Technologies */}
+            {technologies && (
+              <div className="mb-4">
+                <p className="text-xs text-gray-400 mb-2">Technologies used:</p>
+                <div className="flex flex-wrap gap-2 justify-center">
+                  {technologies.map((tech, i) => (
+                    <span
+                      key={i}
+                      className="bg-indigo-600/20 text-indigo-300 px-2 py-1 rounded-full text-xs border border-indigo-500/30"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+          
+          {/* Action buttons */}
+          <div className="flex justify-center gap-3">
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg text-white text-sm flex items-center gap-2 transition-all duration-200 hover:scale-105 shadow-lg"
+              >
+                <RiGithubFill size={16} />
+                <span className="hidden sm:inline">Code</span>
               </a>
-            </button>
+            )}
+            {demo && (
+              <a
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 px-4 py-2 rounded-lg text-white text-sm flex items-center gap-2 transition-all duration-200 hover:scale-105 shadow-lg"
+              >
+                <RiExternalLinkLine size={16} />
+                <span className="hidden sm:inline">Demo</span>
+              </a>
+            )}
           </div>
         </article>
       </li>
@@ -121,13 +161,13 @@ const Slide = ({ slide, index, current, handleSlideClick }) => {
 const CarouselControl = ({ type, title, handleClick }) => {
   return (
     <button
-      className={`w-10 h-10 flex items-center mx-2 justify-center bg-neutral-200 dark:bg-neutral-800 border-3 border-transparent rounded-full focus:border-[#6D64F7] focus:outline-none hover:-translate-y-0.5 active:translate-y-0.5 transition duration-200 ${
+      className={`w-12 h-12 flex items-center mx-2 justify-center bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 border-3 border-transparent rounded-full focus:border-white focus:outline-none hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 shadow-lg hover:shadow-indigo-500/25 ${
         type === "previous" ? "rotate-180" : ""
       }`}
       title={title}
       onClick={handleClick}
     >
-      <RiArrowRightLongLine className="text-neutral-600 dark:text-neutral-200" />
+      <RiArrowRightLongLine className="text-white" size={20} />
     </button>
   );
 };
@@ -174,7 +214,25 @@ export function Carousel({ slides }) {
           />
         ))}
       </ul>
-      <div className="absolute flex justify-center w-full top-[calc(100%+1rem)]">
+      
+      {/* Navigation dots */}
+      <div className="absolute flex justify-center w-full top-[calc(100%+2rem)]">
+        <div className="flex gap-2 mb-4">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrent(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-200 ${
+                index === current
+                  ? "bg-gradient-to-r from-indigo-500 to-purple-600 scale-125"
+                  : "bg-neutral-600 hover:bg-neutral-500"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+      
+      <div className="absolute flex justify-center w-full top-[calc(100%+4rem)]">
         <CarouselControl
           type="previous"
           title="Go to previous slide"
